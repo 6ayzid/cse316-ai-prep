@@ -43,6 +43,7 @@
 .lc-x{--c-bg:#F1E8DA;--c-ink:#674F30;--c-mid:#D7C29F}
 *{box-sizing:border-box}
 .view,.part,.q,.partbreak,.prose h2[id]{scroll-margin-top:calc(var(--top) + 20px)}
+html,body{overflow-x:clip;max-width:100%}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--bn);font-size:17.5px;line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -130,10 +131,10 @@ mark{background:var(--c-mid);color:inherit;padding:0 .18em;border-radius:2px;-we
 .sig path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;transition:stroke-dashoffset .9s var(--ease-io)}
 .sig.drawn path{stroke-dashoffset:0}
 
-main{min-width:0;padding-bottom:110px}
+main{min-width:0;max-width:100%;padding-bottom:110px}
 body.only-left .view[data-kind="paper"] .part.is-done,body.only-left .view[data-kind="paper"] .q.all-done{display:none}
 .part.is-done .part-head .pl{color:var(--green)}
-.view{display:block}
+.view{display:block;min-width:0;max-width:100%;overflow-x:clip}
 .view+.view{margin-top:96px;border-top:3px solid var(--ink)}
 .view.reveal-in{animation:viewIn .6s var(--ease) both}
 @keyframes viewIn{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -601,21 +602,24 @@ body.rail-open .rail::before{animation:clip .5s .2s var(--ease)}
 code,.mono{font-family:var(--mono);font-size:.86em;font-variant-ligatures:none}
 .prose code{background:var(--soft2);border-radius:4px;padding:.05em .35em}
 .math{font-family:var(--serif);font-size:1.02em}
-math{font-family:"STIXMath",math;font-size:1.14em}
+math{font-family:"STIXMath",math;font-size:1.14em;max-width:100%}
+math[display="block"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .fx-row math{font-size:1.04em}
-@media (max-width:720px){.fx-row math,.fx-ex math{font-size:.95em}}
-.fx{display:block;margin:16px 0 20px;padding:12px 18px 14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c-mid);border-radius:0 8px 8px 0;max-width:720px}
-.fx-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:9px 0;border-top:1px dashed var(--line)}
+@media (max-width:720px){math{font-size:1em}.fx{padding:10px 12px 12px}.fx-row math,.fx-ex math{font-size:.88em}}
+.fx{display:block;margin:16px 0 20px;padding:12px 18px 14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c-mid);border-radius:0 8px 8px 0;max-width:min(720px,100%);overflow:hidden}
+.fx-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:9px 0;border-top:1px dashed var(--line);min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fx-row:has(>.fx-n:empty){grid-template-columns:minmax(0,1fr) auto}
+.fx-row:has(>.fx-n:empty)>.fx-n{display:none}
 .fx-l+.fx-row{border-top:0}
-.fx-row math{display:block math;text-align:left;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fx-row math{display:block;text-align:left;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:2px 0}
 .fx-n{font-family:var(--serif);font-size:14px;color:var(--faint)}
 .fx-d{font-size:13.5px;color:var(--muted);text-align:right;white-space:nowrap}
 .fx-w{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.75;color:var(--ink2)}
 .fx-w b{margin-right:6px;color:var(--c-ink)}
 .fx-w i{font-family:var(--serif)}
-.fx-ex{margin:10px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px}
+.fx-ex{margin:10px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .fx-ex span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
-.fx-ex math{display:block math;text-align:left;overflow-x:auto;overflow-y:hidden}
+.fx-ex math{display:block;text-align:left;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .fx .fx-l{display:block;font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.01em;color:var(--c-ink);margin:0 0 2px}
 
 /* ---------- figure ---------- */
@@ -832,6 +836,8 @@ math{font-family:"STIXMath",math;font-size:1.14em}
 @media (max-width:720px){
   .fx{padding:10px 12px 12px}
   .fx-row{grid-template-columns:22px minmax(0,1fr);column-gap:8px}
+  .fx-row:has(>.fx-n:empty){grid-template-columns:minmax(0,1fr)}
+  .fx-row:has(>.fx-n:empty)>.fx-d{grid-column:1}
   .fx-d{grid-column:2;text-align:left;white-space:normal;font-size:12.5px}
 
   .code-pair{grid-template-columns:1fr}
