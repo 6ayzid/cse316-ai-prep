@@ -1742,9 +1742,9 @@ body.vt-kb .vt-keys{display:none}
   .search input{height:34px;width:34px}
   .search>svg{left:9px;top:9px;width:15px;height:15px}
   .top-tools{gap:4px}
-  .langsw{height:34px;padding:2px 3px}
+  .langsw{height:34px;padding:2px 3px;--lsw:26px;--lsx:26px}
   .langsw .ls-o{min-width:26px;height:28px;padding:0 4px;font-size:12.5px}
-  .langsw::after{top:2px;bottom:2px;left:3px}
+  .langsw::after{top:2px;bottom:2px;left:3px;width:var(--lsw,26px)}
   .ring svg{width:24px;height:24px}
   .vt-launch{height:32px;padding:0 6px}
 }
