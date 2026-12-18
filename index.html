@@ -1556,16 +1556,16 @@ body.vt-split .vt-desk{display:flex}
 .vt-diag{margin:0 0 6px;font:11px/1.4 ui-monospace,monospace;color:var(--faint)}
 
 /* work: plan and scorecard */
-.vt-work{flex:none;max-height:min(28vh,220px);overflow:auto;border-bottom:1px solid var(--line);padding:4px 18px 10px 20px;animation:vtFade .4s var(--ease) both}
+.vt-work{flex:none;max-height:min(28vh,220px);overflow:auto;scroll-padding-top:38px;border-bottom:1px solid var(--line);padding:0 18px 10px 20px;background:#fff;animation:vtFade .4s var(--ease) both}
 .vt-wk+.vt-wk{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
-.vt-wk-h{display:flex;align-items:center;gap:8px;position:sticky;top:-4px;background:#fff;padding:8px 0 6px;z-index:1}
+.vt-wk-h{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#fff;padding:10px 0 6px;margin:0;z-index:4;border-bottom:1px solid var(--soft2)}
 .vt-wk-h span:first-child{font-size:12.5px;font-weight:600;color:var(--faint)}
 .vt-wk-h b{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .vt-bar{flex:1;height:3px;border-radius:3px;background:var(--soft2);overflow:hidden}
 .vt-bar i{display:block;height:100%;background:var(--ink2);border-radius:3px;transition:width .6s var(--ease)}
 .vt-bar.sm{flex:none;width:54px}
 .vt-bar.low i{background:var(--red)}
-.vt-plan,.vt-score{list-style:none;margin:0;padding:0}
+.vt-plan,.vt-score{list-style:none;margin:0;padding:6px 0 0}
 .vt-plan li{display:flex;align-items:flex-start;gap:10px;padding:3px 0;position:relative}
 .vt-plan li:not(:last-child)::after{content:"";position:absolute;left:8px;top:23px;bottom:-5px;width:1px;background:var(--line)}
 .vt-plan .mk{width:17px;height:17px;flex:none;margin-top:3px;border-radius:50%;border:1.5px solid #C5CCD7;background:#fff;display:grid;place-items:center;transition:all .35s var(--ease);position:relative;z-index:1}
@@ -1711,11 +1711,11 @@ body.vt-split .vt-desk{display:flex}
   .vt-type input,.vt-type textarea{font-size:16px}
 }
 @media (max-width:720px){
-  .vt-dh{padding:10px 10px 10px 14px;gap:8px}
+  .vt-dh{padding:10px 10px 10px 14px;gap:8px;background:#fff;z-index:5}
   .vt-toc summary{padding:7px 14px}
-  .vt-stage{padding:8px 14px 2px}
-  .vt-stage canvas{height:34px}
-  .vt-work{max-height:min(20vh,132px);padding:4px 14px 8px}
+  .vt-stage{padding:8px 14px 2px;background:#fff}
+  .vt-stage canvas{height:30px}
+  .vt-work{max-height:min(24vh,152px);padding:0 14px 8px}
   .vt-body{padding:4px 14px 12px}
   .vt-sugg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 14px 8px}
   .vt-sugg::-webkit-scrollbar{display:none}
@@ -1725,15 +1725,15 @@ body.vt-split .vt-desk{display:flex}
   .vt-keys{font-size:11.5px;margin:0}
   .vt-keys span{display:none}
 }
-@media (max-width:720px) and (max-height:560px), (max-width:1023px) and (max-height:480px){
+@media (max-width:720px) and (max-height:460px), (max-width:1023px) and (max-height:420px){
   .vt-desk[data-phase="live"] .vt-toc{display:none}
   .vt-stage canvas{display:none}
-  .vt-work{max-height:76px}
+  .vt-work{max-height:104px}
 }
 body.vt-kb .vt-desk[data-phase="live"] .vt-toc{display:none}
 body.vt-kb .vt-stage{padding:6px 14px 4px}
 body.vt-kb .vt-stage canvas{display:none}
-body.vt-kb .vt-work{max-height:76px}
+body.vt-kb .vt-work{max-height:84px}
 body.vt-kb .vt-keys{display:none}
 @media (max-width:480px){
   .topbar-in{padding:0 8px;gap:5px}
