@@ -1736,9 +1736,17 @@ body.vt-kb .vt-stage canvas{display:none}
 body.vt-kb .vt-work{max-height:76px}
 body.vt-kb .vt-keys{display:none}
 @media (max-width:480px){
-  .topbar-in{padding:0 10px;gap:6px}
-  .brand{font-size:16px}
-  .iconbtn{padding:0 9px;font-size:14px}
+  .topbar-in{padding:0 8px;gap:5px}
+  .brand{font-size:15px}
+  .iconbtn{height:34px;padding:0 7px;font-size:13.5px}
+  .search input{height:34px;width:34px}
+  .search>svg{left:9px;top:9px;width:15px;height:15px}
+  .top-tools{gap:4px}
+  .langsw{height:34px;padding:2px 3px}
+  .langsw .ls-o{min-width:26px;height:28px;padding:0 4px;font-size:12.5px}
+  .langsw::after{top:2px;bottom:2px;left:3px}
+  .ring svg{width:24px;height:24px}
+  .vt-launch{height:32px;padding:0 6px}
 }
 
 /* ---------- on the page ---------- */
@@ -5672,7 +5680,7 @@ $("#vtTocL",desk).addEventListener("click",e=>{
   const t=e.target.closest(".vt-toc-talk");if(t){go("explain",ctxFromKey(t.dataset.key));return}
   const g=e.target.closest(".vt-toc-go");if(!g)return;
   const el=g.dataset.id?document.getElementById(g.dataset.id):$(`.view[data-view="${g.dataset.view}"]`);
-  if(el)showOn(el,true);
+  if(el){if(window.innerWidth<=639&&isOpen())setOpen(false);showOn(el,true)}
 });
 let spyRaf=0;
 addEventListener("scroll",()=>{if(spyRaf||!isOpen())return;spyRaf=requestAnimationFrame(()=>{spyRaf=0;paintToc(false);if(desk.dataset.phase==="idle")refreshStart()})},{passive:true});
